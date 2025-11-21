@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RowData } from '../../models/TableModels';
 
 @Component({
@@ -12,12 +12,20 @@ import { RowData } from '../../models/TableModels';
 export class TableComponent {
   tableData: RowData[] = [];
 
+  tableModels: RowData = {
+    filmNum: 0,
+    filmTitle: '',
+    genre: '',
+    releaseOfYear: 0,
+    filmDirector: '',
+  };
+
   tableForm = new FormGroup({
-    filmNum: new FormControl(0),
-    filmTitle: new FormControl(''),
-    genre: new FormControl(''),
-    releaseOfYear: new FormControl(0),
-    filmDirector: new FormControl(''),
+    filmNum: new FormControl(this.tableModels.filmNum),
+    filmTitle: new FormControl(this.tableModels.filmTitle, Validators.required),
+    genre: new FormControl(this.tableModels.genre, Validators.required),
+    releaseOfYear: new FormControl(this.tableModels.releaseOfYear, Validators.required),
+    filmDirector: new FormControl(this.tableModels.filmDirector, Validators.required),
   });
 
   Submit() {
@@ -30,10 +38,19 @@ export class TableComponent {
 
     this.tableForm.reset({
       filmNum: 0,
-      releaseOfYear: 0
     });
   }
   Delete(index: number) {
     this.tableData.splice(index, 1);
+  }
+  Edit(index: number) {
+    this.tableForm.setValue({
+      filmNum: this.tableData[index].filmNum,
+      filmTitle: this.tableData[index].filmTitle,
+      genre: this.tableData[index].genre,
+      releaseOfYear: this.tableData[index].releaseOfYear,
+      filmDirector: this.tableData[index].filmDirector,
+    })
+    this.Delete(index);
   }
 }
