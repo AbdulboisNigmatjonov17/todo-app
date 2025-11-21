@@ -1,0 +1,28 @@
+table thead tr th {
+    height: 30px;
+    /* border: 1px solid black; */
+    display: flex;
+    justify-content: left;
+    padding-left: 8px;
+}
+
+table thead tr:hover {
+    background-color: #beebff;
+}
+
+table tbody tr td {
+    height: 30px;
+    /* border: 1px solid black; */
+    display: flex;
+    justify-content: left;
+    padding-left: 8px;
+}
+
+table tbody tr:hover {
+    background-color: #beebff;
+}
+
+table tbody tr input{
+    width: 210px;
+    outline: none;
+}

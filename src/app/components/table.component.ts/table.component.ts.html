@@ -1,0 +1,51 @@
+<table class="w-[1000px]">
+    <thead>
+        <tr class="flex items-center">
+            <th class="w-[7%]">S.No.</th>
+            <th class="w-[30%]">Film Title</th>
+            <th class="w-[30%]">Genre</th>
+            <th class="w-[10%]">Year</th>
+            <th class="w-[15%]">Film Director</th>
+            <th class="w-[8%]">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (tableData.length > 0) {
+        @for (item of tableData; track $index) {
+        <tr class="flex items-center">
+            <td class="w-[7%]">{{ item.filmNum }}</td>
+            <td class="w-[30%]">{{ item.filmTitle }}</td>
+            <td class="w-[30%]">{{ item.genre }}</td>
+            <td class="w-[10%]">{{ item.releaseOfYear }}</td>
+            <td class="w-[15%]">{{ item.filmDirector }}</td>
+            <button class="w-[8%]" (click)="Delete($index)"
+                class="ml-2.5 border border-[#a8a8a8] px-2.5 rounded-xl cursor-pointer hover:bg-[#f5f5f5]">
+                Delete</button>
+        </tr>
+        }
+        } @else {
+        <tr class="flex items-center">
+            <td class="w-[7%]">No Data</td>
+            <td class="w-[30%]">No Data</td>
+            <td class="w-[30%]">No Data</td>
+            <td class="w-[10%]">No Data</td>
+            <td class="w-[15%]">No Data</td>
+            <td class="w-[8%]">No Data</td>
+        </tr>
+        }
+
+        <tr class="flex items-center" [formGroup]="tableForm">
+            <input required placeholder="Enter a film name" formControlName="filmTitle">
+            <input required placeholder="Enter film genres" formControlName="genre">
+            <input required type="number" placeholder="Enter release year" formControlName="releaseOfYear">
+            <input required placeholder="Enter film director" formControlName="filmDirector">
+
+            <button (click)="Submit()"
+                class="ml-2.5 border border-[#a8a8a8] px-2.5 rounded-xl cursor-pointer hover:bg-[#f5f5f5]">
+                Submit
+            </button>
+        </tr>
+
+    </tbody>
+</table>
