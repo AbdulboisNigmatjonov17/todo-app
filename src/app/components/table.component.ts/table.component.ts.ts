@@ -24,7 +24,7 @@ export class TableComponent {
     filmNum: new FormControl(this.tableModels.filmNum),
     filmTitle: new FormControl(this.tableModels.filmTitle, Validators.required),
     genre: new FormControl(this.tableModels.genre, Validators.required),
-    releaseOfYear: new FormControl(this.tableModels.releaseOfYear, Validators.required),
+    releaseOfYear: new FormControl(this.tableModels.releaseOfYear, [Validators.required, Validators.min(1900)]),
     filmDirector: new FormControl(this.tableModels.filmDirector, Validators.required),
   });
 
